@@ -1,0 +1,630 @@
+/* Modern Traffic Dashboard Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #ffffff 0%, #fff3cd 50%, #ffeaa7 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: #333;
+}
+
+html {
+    overflow-x: hidden;
+}
+
+.dashboard-container {
+    padding: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Header Styling */
+.dashboard-header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 20px 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dashboard-header h1 {
+    color: #2c3e50;
+    font-size: 2.5rem;
+    font-weight: 600;
+}
+
+.header-actions { display: flex; align-items: center; gap: 16px; }
+
+.last-updated {
+    color: #7f8c8d;
+    font-size: 0.9rem;
+}
+
+.open-dashboard {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #2563EB;
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.open-dashboard:hover { background: #1D4ED8; }
+
+/* Dashboard Grid */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 25px;
+    grid-auto-rows: auto;
+}
+
+/* Card Base Styling */
+.card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.card h2 {
+    color: #2c3e50;
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    font-weight: 600;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 10px;
+}
+
+/* Vehicle Classification */
+.vehicle-classification { grid-column: span 2; }
+
+.classification-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.class-item {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.class-item:hover {
+    border-color: #3498db;
+    transform: scale(1.05);
+}
+
+.class-icon {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    background: #f8f9fa;
+    margin: 0 auto 10px;
+}
+
+/* Color-coded borders for vehicle classes */
+.class-item[data-class="1"] .class-icon {
+    border-color: #3498db;
+    color: #3498db;
+}
+
+.class-item[data-class="2"] .class-icon {
+    border-color: #2ecc71;
+    color: #2ecc71;
+}
+
+.class-item[data-class="3"] .class-icon {
+    border-color: #f39c12;
+    color: #f39c12;
+}
+
+.class-item[data-class="4"] .class-icon {
+    border-color: #e74c3c;
+    color: #e74c3c;
+}
+
+.class-item[data-class="5"] .class-icon {
+    border-color: #9b59b6;
+    color: #9b59b6;
+}
+
+.class-item[data-class="6"] .class-icon {
+    border-color: #1abc9c;
+    color: #1abc9c;
+}
+
+.interval-icon {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 2px solid #3498db;
+    border-radius: 6px;
+    background: #f8f9fa;
+    margin: 0 auto 5px;
+    color: #3498db;
+}
+
+.class-info h3 {
+    color: #2c3e50;
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+
+
+.count {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #3498db;
+}
+
+/* Traffic Summary */
+.summary-content {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    text-align: center;
+}
+
+.big-number {
+    display: block;
+    font-size: 2.5rem;  /* Same size as rate */
+    font-weight: bold;
+    color: #2c3e50;     /* Neutral dark color */
+    margin-bottom: 5px;
+}
+
+.rate {
+    display: block;
+    font-size: 2.5rem;  /* Same size as big-number */
+    font-weight: bold;
+    color: #2c3e50;     /* Same color as big-number */
+    margin-bottom: 5px;
+}
+
+/* Summary Details */
+.summary-details {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #e9ecef;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 25px;
+    background: #f8f9fa;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.detail-item.large {
+    padding: 25px 30px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border: 1px solid #dee2e6;
+}
+
+.detail-item:hover {
+    background: #e9ecef;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.detail-item.large:hover {
+    background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+}
+
+.detail-icon {
+    font-size: 2.5rem;
+    width: 50px;
+    text-align: center;
+}
+
+.detail-item.large .detail-icon {
+    font-size: 3rem;
+    width: 60px;
+}
+
+.detail-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.detail-label {
+    font-size: 1rem;
+    color: #6c757d;
+    font-weight: 600;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.detail-item.large .detail-label {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+.detail-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.detail-item.large .detail-value {
+    font-size: 1.8rem;
+}
+
+/* Level of Service */
+.los-content {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.los-grade {
+    text-align: center;
+    min-width: 120px;
+}
+
+.grade-display {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: white;
+    margin: 0 auto 10px;
+    transition: all 0.3s ease;
+}
+
+.grade-display.grade-A { background: #27ae60; }
+.grade-display.grade-B { background: #2ecc71; }
+.grade-display.grade-C { background: #f39c12; }
+.grade-display.grade-D { background: #e67e22; }
+.grade-display.grade-E { background: #e74c3c; }
+.grade-display.grade-F { background: #c0392b; }
+
+.grade-description {
+    color: #7f8c8d;
+    font-weight: 500;
+}
+
+.los-metrics {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 15px;
+}
+
+.metric {
+    text-align: center;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.metric label {
+    display: block;
+    color: #7f8c8d;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+.metric span {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+/* Chart Container */
+.chart-container {
+    position: relative;
+}
+
+.chart-total {
+    text-align: center;
+    margin-top: 15px;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.total-label {
+    color: #7f8c8d;
+    font-size: 1rem;
+    margin-right: 10px;
+}
+
+.total-count {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+/* Speed Violations */
+.violations-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.violation-item {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.violation-item:hover {
+    transform: scale(1.05);
+}
+
+.violation-item.overspeeding {
+    border-left: 4px solid #e74c3c;
+}
+
+.violation-item.underspeeding {
+    border-left: 4px solid #27ae60;
+}
+
+.violation-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.violation-info h3 {
+    color: #2c3e50;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+.violation-count {
+    display: block;
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.violation-percentage {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+.overspeeding .violation-count,
+.overspeeding .violation-percentage { 
+    color: #e74c3c; 
+}
+
+.underspeeding .violation-count,
+.underspeeding .violation-percentage { 
+    color: #27ae60; 
+}
+
+/* Traffic Intervals */
+.interval-summary { text-align: center; margin-bottom: 12px; }
+.intervals-content { display: flex; gap: 24px; align-items: stretch; }
+
+.interval-summary {
+    text-align: center;
+    min-width: 220px;
+}
+
+.interval-summary .big-number {
+    color: #9b59b6;
+}
+
+/* Compact the 15-min section and center number with icons below */
+.traffic-intervals .card h2 { margin-bottom: 16px; }
+.traffic-intervals .intervals-content { align-items: center; }
+.interval-summary .big-number { line-height: 1; margin-bottom: 8px; }
+.interval-icons { display: flex; gap: 8px; justify-content: center; margin-top: 4px; }
+.mini-icon { font-size: 1.1rem; line-height: 1; }
+
+.interval-breakdown {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.interval-class {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+    border-left: 3px solid #3498db;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+
+
+.class-label {
+    display: block;
+    color: #7f8c8d;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+.class-count {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+/* Speed History */
+.speed-history {
+    grid-column: span 2;
+}
+
+.speed-history-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    min-height: 350px;
+    max-height: 400px;
+}
+
+.current-avg-speed {
+    text-align: center;
+    min-width: 200px;
+    flex-shrink: 0;
+}
+
+.current-avg-speed .big-number {
+    color: #3498db;
+}
+
+.current-avg-speed p {
+    color: #7f8c8d;
+    font-size: 1rem;
+}
+
+.speed-chart-container {
+    flex: 1;
+    height: 320px;
+    max-height: 320px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Chart Containers */
+#vehicleTypeChart,
+#speedHistoryChart {
+    max-height: 300px;
+    width: 100% !important;
+    height: 300px !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .dashboard-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 2rem;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .vehicle-classification,
+    .speed-history {
+        grid-column: span 1;
+    }
+
+    .classification-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .los-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .speed-history-content {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .classification-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-content {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .violations-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .intervals-content {
+        flex-direction: column;
+    }
+}
+
+/* Animation for loading */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* Pulse animation for live data */
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.live-data {
+    animation: pulse 2s infinite;
+}

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Monitoring Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/date-fns@2.29.3/index.min.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <h1>Traffic Monitoring Dashboard</h1>
+            <div class="header-actions">
+                <div class="last-updated">
+                    Last Updated: <span id="lastUpdate"></span>
+                </div>
+                <a class="open-dashboard" href="file:///C:/Users/user/traffic_dashboard/index.html" target="_blank" rel="noopener">Open Dashboard</a>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Grid -->
+        <div class="dashboard-grid">
+            <!-- Vehicle Classification Section -->
+            <div class="card vehicle-classification">
+                <h2>Vehicle Classification</h2>
+                <div class="classification-grid">
+                    <div class="class-item" data-class="1">
+                        <div class="class-icon">🚗</div>
+                        <div class="class-info">
+                            <h3>Class 1</h3>
+                            <span class="count" id="class1-count">0</span>
+                        </div>
+                    </div>
+                    <div class="class-item" data-class="2">
+                        <div class="class-icon">🚙</div>
+                        <div class="class-info">
+                            <h3>Class 2</h3>
+                            <span class="count" id="class2-count">0</span>
+                        </div>
+                    </div>
+                    <div class="class-item" data-class="3">
+                        <div class="class-icon">🚚</div>
+                        <div class="class-info">
+                            <h3>Class 3</h3>
+                            <span class="count" id="class3-count">0</span>
+                        </div>
+                    </div>
+                    <div class="class-item" data-class="4">
+                        <div class="class-icon">🚛</div>
+                        <div class="class-info">
+                            <h3>Class 4</h3>
+                            <span class="count" id="class4-count">0</span>
+                        </div>
+                    </div>
+                    <div class="class-item" data-class="5">
+                        <div class="class-icon">🚌</div>
+                        <div class="class-info">
+                            <h3>Class 5</h3>
+                            <span class="count" id="class5-count">0</span>
+                        </div>
+                    </div>
+                    <div class="class-item" data-class="6">
+                        <div class="class-icon">🏍️</div>
+                        <div class="class-info">
+                            <h3>Class 6</h3>
+                            <span class="count" id="class6-count">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Average Traffic Count -->
+            <div class="card traffic-summary">
+                <h2>Total Average Traffic Count</h2>
+                <div class="summary-content">
+                    <div class="total-count">
+                        <span class="big-number" id="totalTrafficCount">0</span>
+                        <p>Total Vehicles</p>
+                    </div>
+                    <div class="average-rate">
+                        <span class="rate" id="averageRate">0</span>
+                        <p>Vehicles/Hour</p>
+                    </div>
+                </div>
+                <div class="summary-details">
+                    <div class="detail-item large">
+                        <div class="detail-icon">📊</div>
+                        <div class="detail-info">
+                            <span class="detail-label">Peak Hour</span>
+                            <span class="detail-value" id="peakHour">8:00 AM</span>
+                        </div>
+                    </div>
+                    <div class="detail-item large">
+                        <div class="detail-icon">⏰</div>
+                        <div class="detail-info">
+                            <span class="detail-label">Last Update</span>
+                            <span class="detail-value" id="lastUpdateTime">Just now</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vehicle Count by Type Chart -->
+            <div class="card vehicle-chart">
+                <h2>Vehicle Count by Type</h2>
+                <div class="chart-container">
+                    <canvas id="vehicleTypeChart"></canvas>
+                    <div class="chart-total">
+                        <span class="total-label">Total:</span>
+                        <span class="total-count" id="vehicleTypeTotal">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Level of Service -->
+            <div class="card level-of-service">
+                <h2>Level of Service</h2>
+                <div class="los-content">
+                    <div class="los-grade">
+                        <div class="grade-display" id="losGrade">A</div>
+                        <p class="grade-description" id="losDescription">Free Flow</p>
+                    </div>
+                    <div class="los-metrics">
+                        <div class="metric">
+                            <label>Average Speed</label>
+                            <span id="avgSpeed">0</span> km/h
+                        </div>
+                        <div class="metric">
+                            <label>Density</label>
+                            <span id="density">0</span> veh/km
+                        </div>
+                        <div class="metric">
+                            <label>Total Volume</label>
+                            <span id="totalVolume">0</span> veh/h
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 15-Minute Traffic Intervals -->
+            <div class="card traffic-intervals">
+                <h2>Traffic Count - Last 15 Minutes</h2>
+                <div class="interval-summary">
+                    <span class="big-number" id="interval15Total">0</span>
+                    <div class="interval-icons" aria-label="Vehicle class icons">
+                        <span class="mini-icon" title="Class 1">🚗</span>
+                        <span class="mini-icon" title="Class 2">🚙</span>
+                        <span class="mini-icon" title="Class 3">🚚</span>
+                        <span class="mini-icon" title="Class 4">🚛</span>
+                        <span class="mini-icon" title="Class 5">🚌</span>
+                        <span class="mini-icon" title="Class 6">🏍️</span>
+                    </div>
+                    <p>Total Vehicles (15 min)</p>
+                </div>
+                <div class="intervals-content">
+                    <div class="interval-breakdown">
+                        <div class="interval-class">
+                            <div class="interval-icon">🚗</div>
+                            <span class="class-label">Class 1:</span>
+                            <span class="class-count" id="interval15-class1">0</span>
+                        </div>
+                        <div class="interval-class">
+                            <div class="interval-icon">🚙</div>
+                            <span class="class-label">Class 2:</span>
+                            <span class="class-count" id="interval15-class2">0</span>
+                        </div>
+                        <div class="interval-class">
+                            <div class="interval-icon">🚚</div>
+                            <span class="class-label">Class 3:</span>
+                            <span class="class-count" id="interval15-class3">0</span>
+                        </div>
+                        <div class="interval-class">
+                            <div class="interval-icon">🚛</div>
+                            <span class="class-label">Class 4:</span>
+                            <span class="class-count" id="interval15-class4">0</span>
+                        </div>
+                        <div class="interval-class">
+                            <div class="interval-icon">🚌</div>
+                            <span class="class-label">Class 5:</span>
+                            <span class="class-count" id="interval15-class5">0</span>
+                        </div>
+                        <div class="interval-class">
+                            <div class="interval-icon">🏍️</div>
+                            <span class="class-label">Class 6:</span>
+                            <span class="class-count" id="interval15-class6">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Speed Percentages -->
+            <div class="card speed-violations">
+                <h2>Speed Percentages</h2>
+                <div class="violations-content">
+                    <div class="violation-item overspeeding">
+                        <div class="violation-icon">⚠️</div>
+                        <div class="violation-info">
+                            <h3>Overspeeding Cars</h3>
+                            <span class="violation-count" id="overspeedCount">0</span>
+                            <span class="violation-percentage" id="overspeedPercentage">0%</span>
+                        </div>
+                    </div>
+                    <div class="violation-item underspeeding">
+                        <div class="violation-icon">✅</div>
+                        <div class="violation-info">
+                            <h3>Safe Speed Cars</h3>
+                            <span class="violation-count" id="underspeedCount">0</span>
+                            <span class="violation-percentage" id="underspeedPercentage">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Average Speed - Last 30 Minutes -->
+            <div class="card speed-history">
+                <h2>Average Speed - Last 30 Minutes</h2>
+                <div class="speed-history-content">
+                    <div class="current-avg-speed">
+                        <span class="big-number" id="currentAvgSpeed">0</span>
+                        <p>km/h Average Speed</p>
+                    </div>
+                    <div class="speed-chart-container">
+                        <canvas id="speedHistoryChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
